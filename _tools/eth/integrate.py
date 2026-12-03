@@ -44,7 +44,7 @@ for lang in LANGS:
                 if 'ha' in a: b['ha']=a['ha']
                 if 'ia' in a: b['ia']=a['ia']
             ETH.setdefault(rid,{})[lang]=d
-missing=[i for i in R if any(not ETH.get(i,{}).get(l) for l in LANGS)]
+missing=[i for i in R if any(not ETH.get(i,{}).get(l) and not R[i]['L'].get(l) for l in LANGS)]
 print('recipes',len(R),'translated',len(R)-len(missing),'missing',missing)
 # Replace only the ETH data object; the language UI is already in the page.
 m=re.search(r'/\*ETH\*/const ETH=',t)

@@ -18,7 +18,7 @@ m=re.search(r'/\*ETH\*/const ETH=',t)
 if m: ETH={int(k):v for k,v in dec.raw_decode(t[m.end():])[0].items()}
 lines=[];ids=[]
 for r in allR(t):
-    e=ETH.get(r['id'],{})
+    e={**{l:r['L'].get(l) for l in LANGS if r['L'].get(l)},**ETH.get(r['id'],{})}
     if all(e.get(l) for l in LANGS): continue
     ids.append(r['id']);en=r['L']['en'];lines.append(f"@{r['id']} | {en['t']}")
     for b in en['blocks']:
@@ -28,4 +28,4 @@ for r in allR(t):
     lines.append('')
 open(out,'w',encoding='utf-8').write('\n'.join(lines))
 print('missing',ids)
-for l in LANGS: print(' ',l,'missing',[i for i in ids if not ETH.get(i,{}).get(l)])
+
