@@ -30,3 +30,11 @@ Every day, check the recipes added since the last review in all six languages: `
    This also removes the source-note parentheses. It changes only the recipe data, never the page code.
 5. Run `python3 _tools/review/audit.py index.html` and open the page to check that it has no errors.
 6. Commit with a message that starts with "Daily review:" and push.
+
+## Old recipes backlog
+
+`_tools/review/old_queue.txt` lists the older recipes still waiting for a full review, worst Oromo first. Each daily run, after the new recipes:
+
+- Take the first 20 ids.
+- Review them in all six languages the same way, and rewrite the Oromo or Amharic in full where it is weak.
+- Remove those ids from the queue file and commit it with the fixes.
