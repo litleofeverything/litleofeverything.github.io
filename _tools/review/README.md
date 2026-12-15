@@ -35,6 +35,6 @@ Every day, check the recipes added since the last review in all six languages: `
 
 `_tools/review/old_queue.txt` lists the older recipes still waiting for a full review, worst Oromo first. Each daily run, after the new recipes:
 
-- Take the first 20 ids.
+- Take the first 100 ids. Split them into 5 groups of 20 and review the groups in parallel (one subagent per group writing fix files into its own folder), then apply all fixes.
 - Review them in all six languages the same way, and rewrite the Oromo or Amharic in full where it is weak.
 - Remove those ids from the queue file and commit it with the fixes.
